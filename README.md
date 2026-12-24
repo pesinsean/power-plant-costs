@@ -53,7 +53,7 @@ Fuel costs $2.47 per million Btu for coal and $2.76 for gas (2024 averages). Bui
 - EIA, carbon dioxide emissions coefficients
 - GridLab (2025) and IRENA (2026) on recent gas plant costs
 
-Sean Pesin first built a version of this cost model for a Duke course on energy technology (ENV 631) in spring 2026. Sean and Claude rebuilt it together with current public data. The course assignment isn't included.
+This started in a Duke course on energy technology (ENV 631) in spring 2026. Sean Pesin and Claude built it together with current public data. The course assignment isn't included.
 
 ## License
 
