@@ -1,10 +1,14 @@
 # Power plant costs
 
+[![Test](https://github.com/pesinsean/power-plant-costs/actions/workflows/test.yml/badge.svg)](https://github.com/pesinsean/power-plant-costs/actions/workflows/test.yml)
+
 What does a megawatt-hour cost from an old coal plant, a new gas plant, a new wind farm and a new solar farm? And what changes the answer?
 
 **Answer:** new gas now costs about as much as wind and solar. When a gas plant cost $875 per kilowatt to build, its power cost about $37 per megawatt-hour, against $50 for wind. At the roughly $2,000 utilities now report, it costs about $55.
 
-**[Open the interactive page](https://claude.ai/artifact/T3TsSCp3Xq7ETe2ptco6Zj)**
+**[Open the interactive page](https://pesinsean.github.io/power-plant-costs/)**
+
+[![The power plant costs page: stacked cost bars for old coal, new gas, wind and solar](docs/screenshot.png)](https://pesinsean.github.io/power-plant-costs/)
 
 ## What's here
 
@@ -19,6 +23,8 @@ What does a megawatt-hour cost from an old coal plant, a new gas plant, a new wi
 ```bash
 node tests/costs.test.js
 ```
+
+The tests need Node.js (CI uses version 22) and no packages.
 
 ## Inputs (2024 dollars)
 
@@ -47,4 +53,8 @@ Fuel costs $2.47 per million Btu for coal and $2.76 for gas (2024 averages). Bui
 - EIA, carbon dioxide emissions coefficients
 - GridLab (2025) and IRENA (2026) on recent gas plant costs
 
-Sean Pesin first built a version of this cost model for a Duke course on energy technology (ENV 631) in spring 2026. Sean and Claude rebuilt it together with current public data. The course assignment isn't included.
+This started in a Duke course on energy technology (ENV 631) in spring 2026. Sean Pesin and Claude built it together with current public data. The course assignment isn't included.
+
+## License
+
+The code, tests and web page are under the MIT license. See [LICENSE](LICENSE). The input figures belong to the sources listed above.
