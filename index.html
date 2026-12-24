@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power plant costs</title>
+<meta name="claude:search" content="Interactive comparison of what a megawatt-hour costs from an old coal plant, a new gas plant, a wind farm and a solar farm. Sliders for gas plant building cost, gas price, carbon price, interest rate and how often the gas plant runs. Coral first screen with stacked cost bars split into building, upkeep, fuel and carbon.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#15171d,#eef0f5);--mut:light-dark(#535866,#a9afbf);--line:light-dark(#d9dce4,#333846);--hero:light-dark(#ff8a73,#5a2219);--c1:light-dark(#1b3fc4,#7d9bff);--c2:light-dark(#8fb0ff,#3f59b8);--c3:light-dark(#d1331a,#ff8a73);--c4:light-dark(#15171d,#d5d9e4);--act:light-dark(#15171d,#ff8a73);--on:light-dark(#fff,#14161c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,48px)}h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(32px,5vw,56px);max-width:17em}h2{font-size:clamp(25px,3.1vw,35px)}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+header{background:var(--hero);padding-block:clamp(30px,5vw,54px)}.kick{font-weight:600;margin-bottom:14px}.sub{font-size:clamp(18px,2vw,21px);margin-top:16px;max-width:44em}
+section{padding-block:clamp(40px,5.5vw,70px)}section+section{border-top:1px solid var(--line)}
+.g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,64px)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}.st{display:grid;gap:14px;align-content:start}ul{margin:0;padding-left:21px;display:grid;gap:10px;max-width:70ch}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:600}output{flex:none;font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--act);display:block}
+.set{display:flex;flex-wrap:wrap;gap:8px}button{font:600 16px "Work Sans",sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+.bar{margin-bottom:20px}.bar p{display:flex;justify-content:space-between;gap:12px;max-width:none;margin-bottom:5px}.bar b:last-child{font-size:20px;flex:none;font-variant-numeric:tabular-nums}.tr{height:42px;display:flex;background:color-mix(in srgb,var(--line) 45%,transparent)}.tr i{display:block;height:100%;transition:width .2s}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-bottom:20px}.key span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;background:var(--k);vertical-align:-1px}
+.big{font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.3;min-height:2.6em}.note{font-size:15px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+footer{background:light-dark(#15171d,#0b0c10);color:#eef0f5;padding-block:40px}footer li,footer p{font-size:15px}
+@media(max-width:860px){.g,.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){table{font-size:15px}}@media(prefers-reduced-motion:reduce){.tr i{transition:none}}
+</style></head><body>
+<header><div class="w"><p class="kick">What a megawatt-hour costs from four kinds of U.S. power plant</p>
+<h1>New gas plants now cost about as much as wind and solar</h1>
+<p class="sub">When a gas plant cost $875 per kilowatt to build, its power was about $13 per megawatt-hour cheaper than wind. Utilities now report building costs of around $2,000, and that lead is gone.</p></div></header>
+<main>
+<section><div class="w g"><div class="st"><h2>Change the costs</h2>
+<div><div class="set" role="group" aria-label="Gas plant building cost"><button type="button" data-g="875">Gas at $875/kW</button><button type="button" data-g="2000">Gas at $2,000/kW</button></div></div>
+<div id="sl" style="display:grid;gap:10px"></div><div><button type="button" id="rs">Reset</button></div></div>
+<div><p class="big" id="say" aria-live="polite"></p><div class="key" style="margin-top:14px"><span style="--k:var(--c1)">Building it</span><span style="--k:var(--c2)">Upkeep</span><span style="--k:var(--c3)">Fuel</span><span style="--k:var(--c4)">Carbon price</span></div>
+<div id="bars"></div><p class="note">Dollars per megawatt-hour, before tax credits. This is a levelized cost: every cost over 30 years, spread across all the power the plant makes.</p></div></div></section>
+<section><div class="w two"><div class="st"><h2>What drives each plant</h2><ul>
+<li><b>Gas depends on three things at once:</b> what it costs to build, what fuel costs, and how often it runs. If it runs 87% of the time, the top rate EIA uses, it beats wind again at 2024 gas prices.</li>
+<li><b>Gas prices move it fast.</b> Each extra $1 per million Btu adds about $6 per megawatt-hour.</li>
+<li><b>Wind and solar are almost all building cost,</b> so interest rates matter most.</li>
+<li><b>Old coal looks cheapest because it's already paid for.</b> A carbon price of about $11 a ton would make new wind cheaper than running it.</li></ul></div>
+<div class="st"><h2>Building cost where gas ties</h2><p>If a new gas plant costs more than this to build, the other option is cheaper.</p><table><thead><tr><th>Gas plant versus</th><th>Wind</th><th>Solar</th></tr></thead><tbody id="tie"></tbody></table><p class="note">Uses the gas price, carbon price and interest rate you've set above.</p></div></div></section>
+<section><div class="w st"><h2>What this leaves out</h2><ul>
+<li>Wind and solar can't run on demand, so a cost per megawatt-hour doesn't tell you their full value to the grid. Batteries and backup aren't included.</li>
+<li>Power line connections, taxes and tax credits aren't included.</li>
+<li>These are national averages. Costs vary a lot by region.</li>
+<li>The $2,000 figure comes from GridLab, a group that supports clean energy. The International Renewable Energy Agency puts U.S. plants higher, at about $2,400.</li>
+<li>Coal and gas prices are 2024 averages. Gas has cost more since then.</li></ul></div></section>
+</main>
+<footer><div class="w two"><div class="st"><h2>About this project</h2><p>Sean Pesin first built a version of this cost model for a Duke course on energy technology (ENV 631) in spring 2026. Sean and Claude rebuilt it together with current public data. The course assignment isn't included.</p><p><a href="https://github.com/pesinsean/power-plant-costs">Code and tests on GitHub</a><br><a href="https://claude.ai/artifact/MwC8mziKsFpnYRso3mtHgP">Sean's energy portfolio</a></p></div>
+<div class="st"><h2>Sources</h2><ul>
+<li>Building cost, upkeep and fuel use of new plants: <a href="https://docs.catalyst.coop/pudl/en/stable/_downloads/fcef77222b0e504440dfa03fa3984d08/eiaaeo_2025_electricity_market_assumptions.pdf">EIA, Annual Energy Outlook 2025 assumptions, Table 3</a></li>
+<li>Recent gas plant costs: <a href="https://gridlab.org/wp-content/uploads/2025/09/PRESS-RELEASE_Cost-of-Gas-1.pdf">GridLab, 2025</a>, and <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_2025_Executive_summary_2026.pdf">IRENA, 2026</a></li>
+<li>Fuel prices, coal heat rate and coal plant upkeep: <a href="https://www.eia.gov/electricity/annual/">EIA, Electric Power Annual 2024</a>, Tables 7.1, 8.1 and 8.4</li>
+<li>How often plants run: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a">EIA, 2024 capacity factors</a> for coal and gas; <a href="https://www.eia.gov/outlooks/aeo/electricity_generation/pdf/LCOE_report.pdf">EIA, Annual Energy Outlook 2026</a> for new wind and solar</li>
+<li>Carbon dioxide per unit of fuel: <a href="https://www.eia.gov/environment/emissions/CO2_vol_mass.php">EIA</a></li></ul></div></div></footer>
+<script src="costs.js"></script>
+<script>{
+const $=i=>document.getElementById(i),C=Costs,D=C.DEFAULTS,K=['coal','gas','wind','solar'],SH={coal:'old coal',gas:'new gas',wind:'new wind',solar:'new solar'};
+const F=[['gasBuild','Cost to build a gas plant',800,3000,25,v=>'$'+v.toLocaleString('en-US')+'/kW'],['gas','Price of gas, per million Btu',1.5,10,.01,v=>'$'+v.toFixed(2),.25],['gasRuns','How much of the time gas runs',.2,.9,.005,v=>Math.round(v*100)+'%'],['carbon','Carbon price, per ton of CO₂',0,150,1,v=>'$'+v],['rate','Interest rate on building costs',.03,.12,.0025,v=>(v*100).toFixed(2).replace(/0$/,'')+'%']];
+let p={};const all=()=>({...D,...p});
+$('sl').innerHTML=F.map(f=>`<div><label for="${f[0]}"><span>${f[1]}</span><output id="o-${f[0]}"></output></label><input type="range" id="${f[0]}" min="${f[2]}" max="${f[3]}" step="${f[4]}"></div>`).join('');
+$('bars').innerHTML=K.map(k=>`<div class="bar"><p><b>${C.PLANTS[k].name}</b><b id="t-${k}"></b></p><div class="tr" id="b-${k}" role="img">${['build','upkeep','fuel','carbon'].map((c,i)=>`<i data-c="${c}" style="background:var(--c${i+1})"></i>`).join('')}</div></div>`).join('');
+const show=()=>{const q=all(),r=Object.fromEntries(K.map(k=>[k,C.cost(k,q)])),mx=Math.max(80,...K.map(k=>r[k].total));
+for(const f of F){$(f[0]).value=q[f[0]];$('o-'+f[0]).textContent=f[5](q[f[0]])}
+for(const k of K){$('t-'+k).textContent='$'+r[k].total.toFixed(0);const e=$('b-'+k);e.setAttribute('aria-label',`${C.PLANTS[k].name}: building $${r[k].build.toFixed(0)}, upkeep $${r[k].upkeep.toFixed(0)}, fuel $${r[k].fuel.toFixed(0)}, carbon $${r[k].carbon.toFixed(0)}`);for(const i of e.children)i.style.width=r[k][i.dataset.c]/mx*100+'%'}
+const nw=['gas','wind','solar'].sort((a,b)=>r[a].total-r[b].total),d=r[nw[1]].total-r[nw[0]].total;$('say').textContent=(d<1?`${SH[nw[0]]} and ${SH[nw[1]]} are nearly tied as the cheapest new option.`:`${SH[nw[0]]} is the cheapest new option, by $${d.toFixed(0)} per megawatt-hour over ${SH[nw[1]]}.`).replace(/^./,c=>c.toUpperCase());
+$('tie').innerHTML=[[.605,'Running 61% of the time'],[.87,'Running 87% of the time']].map(([g,n])=>`<tr><td>${n}</td>${['wind','solar'].map(k=>{const v=C.gasBuildToMatch(k,{...q,gasRuns:g});return`<td>${v>0?'$'+(Math.round(v/10)*10).toLocaleString('en-US'):'Never ties'}</td>`}).join('')}</tr>`).join('');
+document.querySelectorAll('[data-g]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.g===q.gasBuild));try{localStorage.setItem('ppc1',JSON.stringify(p))}catch{}};
+$('sl').addEventListener('input',e=>{const k=e.target.id,v=+e.target.value;if(Math.abs(v-D[k])<1e-9)delete p[k];else p[k]=v;show()});
+document.querySelectorAll('[data-g]').forEach(e=>e.addEventListener('click',()=>{p.gasBuild=+e.dataset.g;show()}));$('rs').addEventListener('click',()=>{p={};show()});
+const go=d=>{let x=d&&typeof d==='object'&&!Array.isArray(d)?d:null;if(!x)try{x=JSON.parse(localStorage.getItem('ppc1'))}catch{}p={};for(const f of F){const v=x?.[f[0]];if(typeof v==='number'&&v>=f[2]&&v<=f[3])p[f[0]]=v}show()},h=window.claude?.hot;h?.snapshot?.(()=>p);h?.ready?h.ready(go):go(h?.data);
+}</script></body></html>
