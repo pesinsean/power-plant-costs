@@ -10,6 +10,10 @@ What does a megawatt-hour cost from an old coal plant, a new gas plant, a new wi
 
 [![The power plant costs page: stacked cost bars for old coal, new gas, wind and solar](docs/screenshot.png)](https://pesinsean.github.io/power-plant-costs/)
 
+## Background
+
+This started in a Duke course on energy technology (ENV 631) that I took in spring 2026. It's a solo project, done after the class with current public data and published in December 2026. There's no original paper to link, and the course assignment isn't included.
+
 ## What's here
 
 | File | What it does |
@@ -40,6 +44,20 @@ CI also checks the JavaScript with ESLint. To do the same, run `npm ci` and then
 
 Fuel costs $2.47 per million Btu for coal and $2.76 for gas (2024 averages). Building costs are paid off over 30 years at 7.25%, close to the 7.27% EIA uses in its 2026 outlook.
 
+## Method
+
+The cost of a megawatt-hour is four parts added together: the yearly loan payment on the building cost, fixed upkeep, variable upkeep and fuel. The first two are spread over the hours the plant runs, so a plant that runs more costs less per megawatt-hour.
+
+## Check against published numbers
+
+| | This model, $/MWh | Published, $/MWh | Difference |
+|---|---|---|---|
+| New solar | 57.86 | 54.35 (EIA 2026, without transmission) | 6% higher |
+| New wind | 50.44 | 53.97 (EIA 2026, without transmission) | 7% lower |
+| Old coal | 39.41 | 41.31 (EIA, utilities' 2024 spending) | 5% lower |
+
+New gas isn't checked the same way. The $2,000 building cost is much higher than EIA's $875, which is the point of the comparison.
+
 ## Limits
 
 - Wind and solar can't run on demand, so cost per megawatt-hour doesn't show their full value to the grid.
@@ -55,7 +73,7 @@ Fuel costs $2.47 per million Btu for coal and $2.76 for gas (2024 averages). Bui
 - EIA, carbon dioxide emissions coefficients
 - GridLab (2025) and IRENA (2026) on recent gas plant costs
 
-This started in a Duke course on energy technology (ENV 631) in spring 2026. Sean Pesin and Claude built it together with current public data. The course assignment isn't included.
+Built with Claude.
 
 ## License
 
